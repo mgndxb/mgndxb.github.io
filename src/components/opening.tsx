@@ -6,7 +6,7 @@ import { useRef } from "react";
 import { site } from "@/content/site";
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/motion";
 
-const caption = "relative z-10 px-5 py-5 lg:absolute lg:bottom-8 lg:p-0 lg:px-8 lg:min-w-[21rem]";
+const caption = "relative z-10 px-5 py-5 lg:absolute lg:bottom-8 lg:p-0 lg:px-8 lg:min-w-[29vw]";
 /** The whole band is the link. The layer clips it, so each one only covers its own colour. */
 const bandLink = "text-link text-[17px] after:absolute after:inset-0 after:content-[''] lg:after:fixed";
 
@@ -53,14 +53,14 @@ export function Opening() {
               {site.role}, {site.city}
             </p>
             <h1 className="stage-name mt-5 -ml-[0.04em] lg:m-0">{site.name}</h1>
-            <p className="mt-4 max-w-[24rem] text-[21px] leading-[1.3] font-medium lg:absolute lg:top-[36svh] lg:left-8 lg:mt-0 lg:w-[21.5rem] lg:text-[clamp(20px,1.65vw,25px)]">
+            <p className="mt-4 max-w-[24rem] text-[21px] leading-[1.3] font-medium lg:absolute lg:top-[36svh] lg:left-8 lg:mt-0 lg:w-[min(21.5rem,calc(29vw-2.5rem))] lg:text-[clamp(20px,1.65vw,25px)]">
               I design, build and run web products. These three show how. Now I want to do it in a team.
             </p>
           </div>
 
           <div
             aria-hidden
-            className="stage-fade absolute top-[53svh] left-[calc(var(--cut-a)/2)] hidden h-[27svh] w-[min(15.5rem,30svh)] -translate-x-1/2 overflow-hidden rounded-t-[34px] border-[5px] border-b-0 border-[#1c2338] bg-[#0c0f1a] lg:block [@media(height<820px)]:top-[51svh] [@media(height<820px)]:h-[24svh] [@media(height<700px)]:hidden!"
+            className="stage-fade absolute top-[53svh] left-[calc(var(--cut-a)/2)] hidden h-[27svh] w-[min(15.5rem,30svh)] -translate-x-1/2 overflow-hidden rounded-t-[34px] border-[5px] border-b-0 border-[#1c2338] bg-[#0c0f1a] xl:block [@media(height<820px)]:top-[54svh] [@media(height<820px)]:h-[21svh] [@media(height<700px)]:hidden!"
           >
             <img src="/cfb/booked-phone.webp" alt="" width={400} height={866} className="w-full" />
           </div>
@@ -105,7 +105,7 @@ export function Opening() {
           </p>
           <div
             aria-hidden
-            className="absolute top-[38svh] right-8 left-[calc(var(--cut-b)+2rem)] hidden min-w-[20rem] flex-col gap-3.5 lg:flex"
+            className="absolute top-[38svh] right-8 left-[calc(var(--cut-b)+2rem)] hidden min-w-[calc(29vw-4rem)] flex-col gap-3.5 lg:flex"
           >
             <code className="rounded-2xl bg-soot px-5 py-4 text-[16px] leading-normal text-[#ffd9cf]">
               insert into sales (seller, price)
