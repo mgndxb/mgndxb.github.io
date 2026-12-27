@@ -1,3 +1,5 @@
+import { CaseLink } from "@/components/case-link";
+
 import { CheatDemo } from "./cheat-demo";
 
 export function FlagSales() {
@@ -24,6 +26,18 @@ export function FlagSales() {
             Open the full demo
           </a>
         </p>
+
+        <div className="mt-[clamp(3rem,8vh,5rem)]">
+          <CaseLink
+            href="/flagsales"
+            title="The chat that got me promoted"
+            image="/work/flagsales-live.webp"
+            alt="The FlagSales demo, with made-up sellers"
+            width={1600}
+            height={1000}
+            className="bg-white [--panel:#ffffff]"
+          />
+        </div>
       </div>
     </section>
   );

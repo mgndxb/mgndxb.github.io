@@ -1,4 +1,5 @@
 import { LoopVideo } from "./loop-video";
+import { Stack } from "./stack";
 
 const projects = [
   {
@@ -44,18 +45,29 @@ export function MoreWork() {
           ))}
         </div>
 
-        <div className="mt-[clamp(5rem,13vh,9rem)] grid gap-x-8 gap-y-12 lg:grid-cols-[1.15fr_1fr_1fr]">
-          <h2 className="text-[clamp(2.2rem,4.4vw,4.4rem)] leading-none font-semibold tracking-[-0.05em]">How I work</h2>
-          <div className="max-w-[30rem]">
-            <h3 className="text-[22px] font-semibold tracking-[-0.02em]">With AI, and with my own judgement</h3>
-            <p className="mt-2">
+        <div className="mt-[clamp(6rem,16vh,11rem)]">
+          <Stack />
+        </div>
+
+        <div className="mt-[clamp(5rem,13vh,9rem)] grid gap-x-12 gap-y-10 border-t-2 border-ink pt-10 lg:grid-cols-3">
+          <div>
+            <h3 className="text-[26px] leading-tight font-semibold tracking-[-0.03em]">What you can give me first</h3>
+            <p className="mt-3">
+              Bookings and payments. Internal tools people really use. Databases that refuse bad data. Maps and live
+              data. AI features that can&apos;t talk their way around the rules. I can take any of them from the first
+              talk with a user to a live product.
+            </p>
+          </div>
+          <div>
+            <h3 className="text-[26px] leading-tight font-semibold tracking-[-0.03em]">How I use AI</h3>
+            <p className="mt-3">
               AI agents write much of my code. I decide what gets built, how it looks, where the rules live and when
               it&apos;s good enough to ship. I test it, and I answer for it when it breaks.
             </p>
           </div>
-          <div className="max-w-[30rem]">
-            <h3 className="text-[22px] font-semibold tracking-[-0.02em]">What I want to get better at</h3>
-            <p className="mt-2">
+          <div>
+            <h3 className="text-[26px] leading-tight font-semibold tracking-[-0.03em]">What I want to get better at</h3>
+            <p className="mt-3">
               I&apos;ve mostly worked alone. I want code review, people who know more than me and one product to go deep
               on. I&apos;m also taking the University of Helsinki&apos;s Full Stack Open course to fill the gaps.
             </p>

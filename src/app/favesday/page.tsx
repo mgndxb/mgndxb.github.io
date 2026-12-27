@@ -1,6 +1,7 @@
 /* eslint-disable @next/next/no-img-element -- static export serves these images as-is */
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ViewTransition } from "react";
 
 import { Contact } from "@/components/contact";
 import { SmoothScroll } from "@/components/motion/smooth-scroll";
@@ -60,13 +61,15 @@ export default function FavesdayCase() {
               If someone tattoos your lips, you live with it for years. But most directories show you stars and
               discounts. Favesday shows healed results, prices and a map, and gets out of the way.
             </p>
-            <img
-              src="/favesday/explore.webp"
-              alt="Favesday's search: artists' work on the left, a map of London with prices on the right"
-              width={1800}
-              height={1125}
-              className="mt-14 w-full rounded-t-[22px] shadow-[0_30px_90px_rgb(74_20_40/0.18)]"
-            />
+            <ViewTransition name="case-favesday" share="morph" default="none">
+              <img
+                src="/favesday/explore.webp"
+                alt="Favesday's search: artists' work on the left, a map of London with prices on the right"
+                width={1800}
+                height={1125}
+                className="mt-14 w-full rounded-t-[22px] shadow-[0_30px_90px_rgb(74_20_40/0.18)]"
+              />
+            </ViewTransition>
           </div>
         </header>
 
@@ -181,8 +184,8 @@ export default function FavesdayCase() {
           </section>
 
           <p className="mt-16 flex flex-wrap gap-x-8 gap-y-3 text-[20px]">
-            <Link href="/coded-for-beauty" className="text-link text-wine">
-              Next: Coded for Beauty
+            <Link href="/flagsales" className="text-link text-wine">
+              Next: FlagSales
             </Link>
             <a href="https://favesday.com" className="text-link text-wine">
               Visit favesday.com

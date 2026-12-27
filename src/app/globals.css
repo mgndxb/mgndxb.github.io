@@ -29,6 +29,9 @@
   --color-petal: #f7e4e8;
   --color-flame: #f2502f;
   --color-soot: #1a0603;
+  /* Finnish road signs are yellow. */
+  --color-sign: #ffcc2e;
+  --color-rail: #1f49d6;
 
   --font-display: var(--font-unbounded), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
@@ -257,6 +260,115 @@
   }
   .verdict {
     animation: verdict 380ms var(--ease-out-expo);
+  }
+
+  /* ---------- Story: two lines that become one ---------- */
+  .story-view {
+    padding-block: clamp(5rem, 13vh, 9rem);
+  }
+  .story-lines,
+  .story-marker {
+    display: none;
+  }
+  .story-stops {
+    margin-top: 2.5rem;
+    padding-inline: clamp(1rem, 4vw, 3.5rem);
+  }
+  .story-stops > li {
+    position: relative;
+    max-width: 38rem;
+    padding: 0 0 2.5rem 4.2rem;
+  }
+  .story-stops > li::before,
+  .story-stops > li:not([data-line="jobs"])::after {
+    content: "";
+    position: absolute;
+    top: 0.6rem;
+    bottom: -0.6rem;
+    left: 0.6rem;
+    width: 10px;
+    background: var(--color-rail);
+  }
+  .story-stops > li:not([data-line="jobs"])::after {
+    left: calc(0.6rem + 18px);
+    background: var(--color-ink);
+  }
+  .story-stops > li[data-line="both"]::after {
+    left: calc(0.6rem + 10px);
+  }
+  .story-stops > li[data-side="end"]::before,
+  .story-stops > li[data-side="end"]::after {
+    bottom: auto;
+    height: 2.2rem;
+    border-radius: 0 0 5px 5px;
+  }
+  @media (width >= 64rem) and (prefers-reduced-motion: no-preference) {
+    .story {
+      height: 420svh;
+    }
+    .story-view {
+      position: sticky;
+      top: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: clamp(0rem, 3svh, 3rem);
+      height: 100svh;
+      min-height: 640px;
+      padding-block: 4.5rem 0;
+      overflow: hidden;
+    }
+    .story-map {
+      position: relative;
+      flex: none;
+      width: var(--map-width);
+      height: 620px;
+      will-change: transform;
+    }
+    @media (height < 820px) {
+      .story-view {
+        justify-content: flex-start;
+        gap: 0;
+        padding-top: 5.25rem;
+      }
+      .story-map {
+        margin-top: -3.5rem;
+      }
+    }
+    .story-lines {
+      display: block;
+    }
+    .story-marker {
+      display: block;
+      position: absolute;
+      top: -34px;
+      left: -41px;
+    }
+    .story-stops {
+      margin: 0;
+      padding: 0;
+    }
+    .story-stops > li {
+      position: absolute;
+      left: calc(var(--x) - 19px);
+      width: 20rem;
+      padding: 0;
+    }
+    .story-stops > li::before,
+    .story-stops > li::after {
+      content: none !important;
+    }
+    .story-stops > li[data-side="up"] {
+      bottom: calc(620px - var(--y) + 52px);
+    }
+    .story-stops > li[data-side="down"] {
+      top: calc(var(--y) + 54px);
+    }
+    .story-stops > li[data-side="end"] {
+      top: calc(var(--y) + 62px);
+      width: max-content;
+      max-width: none;
+    }
   }
 
   /* ---------- Case studies ---------- */
@@ -652,5 +764,19 @@
     transition-property: opacity;
     transform: none;
     filter: none;
+  }
+}
+
+/* A case study's picture grows from its card on the front page. */
+::view-transition-group(.morph) {
+  animation-duration: 550ms;
+  animation-timing-function: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
   }
 }

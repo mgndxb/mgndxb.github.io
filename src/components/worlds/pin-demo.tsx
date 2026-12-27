@@ -51,6 +51,7 @@ export function PinDemo({ children }: { children: ReactNode }) {
           </span>
         )}
         <div aria-hidden className="absolute inset-x-0 bottom-0 h-24 bg-linear-to-t from-white to-transparent lg:inset-y-0 lg:right-auto lg:h-auto lg:w-56 lg:bg-linear-to-r" />
+        <div aria-hidden className="absolute inset-x-0 bottom-0 hidden h-40 bg-linear-to-t from-white to-transparent lg:block" />
         <figcaption className="absolute right-3 bottom-2 rounded bg-white/85 px-1.5 text-[12px]">
           OpenFreeMap © OpenMapTiles, data from OpenStreetMap
         </figcaption>

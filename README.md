@@ -7,7 +7,9 @@ Three products, and the page changes its whole look for each one.
 - **Opening.** My name runs across three worlds. The cuts follow the pointer, and scrolling lets the first world take the whole screen. It is plain CSS: three clipped layers and two animated custom properties. See [`src/components/opening.tsx`](src/components/opening.tsx) and `.stage` in [`src/app/globals.css`](src/app/globals.css).
 - **Coded for Beauty.** Type a studio name and see it on a client's phone. The [case study](src/app/coded-for-beauty/page.tsx) has a board where you can try to double-book. Its rule is in [`src/lib/schedule.ts`](src/lib/schedule.ts), with tests in [`src/lib/schedule.test.ts`](src/lib/schedule.test.ts).
 - **Favesday.** Choose how much of an address the map may show. The [case study](src/app/favesday/page.tsx) walks through the five looks it took.
-- **FlagSales.** Try to cheat, and read what the database answers.
+- **FlagSales.** Try to cheat, and read what the database answers. The [case study](src/app/flagsales/page.tsx) starts with a chat you have to count by hand.
+- **How I got here.** My jobs and my code as two transit lines that become one. See [`src/components/story.tsx`](src/components/story.tsx).
+- **What I work with.** Pick a project and see what it runs on. See [`src/components/stack.tsx`](src/components/stack.tsx).
 - **Sound.** A quiet generative score and interface sounds, made live with the Web Audio API. It starts on the first click, tap or key press, and the speaker button turns it off. See [`src/lib/sound.ts`](src/lib/sound.ts).
 
 ## Stack

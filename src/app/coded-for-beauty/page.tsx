@@ -1,6 +1,7 @@
 /* eslint-disable @next/next/no-img-element -- static export serves these images as-is */
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ViewTransition } from "react";
 
 import { Contact } from "@/components/contact";
 import { Engine } from "@/components/engine";
@@ -64,13 +65,15 @@ export default function CodedForBeautyCase() {
               the app the artist works from. I started with one studio in Helsinki. What I built for her became the
               platform.
             </p>
-            <img
-              src="/cfb/studio-week.webp"
-              alt="The studio app on a computer: a week of appointments with sample clients"
-              width={1920}
-              height={1200}
-              className="mt-14 w-full rounded-t-[22px] border border-b-0 border-white/15"
-            />
+            <ViewTransition name="case-coded-for-beauty" share="morph" default="none">
+              <img
+                src="/cfb/studio-week.webp"
+                alt="The studio app on a computer: a week of appointments with sample clients"
+                width={1920}
+                height={1200}
+                className="mt-14 w-full rounded-t-[22px] border border-b-0 border-white/15"
+              />
+            </ViewTransition>
           </div>
         </header>
 

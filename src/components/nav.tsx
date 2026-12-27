@@ -4,7 +4,7 @@ import { site } from "@/content/site";
 
 import { SoundToggle } from "./sound";
 
-const item = "flex h-11 items-center rounded-full px-4 transition-colors duration-200 hover:bg-white/15";
+const item = "flex h-11 items-center rounded-full px-3.5 sm:px-4 transition-colors duration-200 hover:bg-white/15";
 
 /** One small bar that reads the same on every colour the page turns. Thumb-side on phones. */
 export function Nav({ home = false }: { home?: boolean }) {
@@ -20,6 +20,9 @@ export function Nav({ home = false }: { home?: boolean }) {
       )}
       <Link href="/#work" className={item}>
         Work
+      </Link>
+      <Link href="/#about" className={`${item} ${home ? "" : "max-sm:hidden"}`}>
+        About
       </Link>
       <a href={site.cv.en} target="_blank" className={item}>
         CV

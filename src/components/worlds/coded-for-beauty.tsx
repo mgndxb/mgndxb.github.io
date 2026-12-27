@@ -1,5 +1,5 @@
 /* eslint-disable @next/next/no-img-element -- static export serves these images as-is */
-import Link from "next/link";
+import { CaseLink } from "@/components/case-link";
 
 import { StudioDemo } from "./studio-demo";
 
@@ -42,11 +42,20 @@ export function CodedForBeauty() {
         </div>
         <p className="mt-10 max-w-[44rem] text-[clamp(18px,1.4vw,21px)] leading-[1.45] text-[#d3dcf6]">
           Three real studios, three different websites, one codebase and one database. More than 1,300 automated tests
-          check it, including that no studio can ever see another studio&apos;s clients.{" "}
-          <Link href="/coded-for-beauty" className="text-link text-white">
-            Read how I built it
-          </Link>
+          check it, including that no studio can ever see another studio&apos;s clients.
         </p>
+
+        <div className="mt-[clamp(3rem,8vh,5rem)]">
+          <CaseLink
+            href="/coded-for-beauty"
+            title="How one platform runs three studios"
+            image="/cfb/studio-week.webp"
+            alt="A week in the studio app, with sample clients"
+            width={1920}
+            height={1200}
+            className="bg-[#b7c4ff] text-night [--panel:#b7c4ff]"
+          />
+        </div>
       </div>
     </section>
   );
