@@ -1,19 +1,11 @@
 /*
- * One A4 page, printed to PDF by build.sh. Real text in reading order, so
+ * One A4 page, printed to PDF by build.mjs. Real text in reading order, so
  * applicant tracking systems can parse it. Same type as the portfolio:
- * Unbounded for the name, Geist for text, Geist Mono for dates and links.
+ * Unbounded for the name, Geist for everything else.
  */
 @page {
   size: A4;
   margin: 0;
-}
-
-:root {
-  --ink: #16161a;
-  --body: #34343a;
-  --muted: #6f6f76;
-  --rule: #e4e2dc;
-  --live: #0b8a52;
 }
 
 * {
@@ -29,9 +21,8 @@ html {
 
 body {
   background: #fff;
-  color: var(--body);
-  font: 400 8.6pt/1.42 "Geist", system-ui, sans-serif;
-  font-feature-settings: "ss01";
+  color: #101216;
+  font: 400 9.9pt/1.45 "Geist", system-ui, sans-serif;
 }
 
 a {
@@ -39,199 +30,83 @@ a {
   text-decoration: none;
 }
 
-b,
-strong {
-  color: var(--ink);
-  font-weight: 600;
-}
-
-ul {
-  list-style: none;
-}
-
 .page {
   width: 210mm;
   height: 297mm;
-  padding: 13mm 15mm 11mm;
+  padding: 12mm 15mm 10mm;
   overflow: hidden;
 }
-
-/* Header */
 
 .top {
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
-  gap: 8mm;
-  padding-bottom: 5mm;
-  border-bottom: 1.4pt solid var(--ink);
+  padding-bottom: 4mm;
+  border-bottom: 1.4pt solid #101216;
 }
 
 h1 {
-  font: 700 27pt/0.95 "Unbounded", sans-serif;
-  letter-spacing: -0.035em;
-  color: var(--ink);
+  font: 700 25pt/1 "Unbounded", sans-serif;
+  letter-spacing: -0.05em;
 }
 
 .role {
-  margin-top: 3mm;
-  font-size: 10.2pt;
-  color: var(--ink);
-}
-
-.now {
-  display: inline-flex;
-  align-items: center;
-  gap: 1.6mm;
-  margin-left: 1.5mm;
-  color: var(--live);
-  font-weight: 600;
-}
-
-.now::before {
-  content: "";
-  width: 1.8mm;
-  height: 1.8mm;
-  border-radius: 50%;
-  background: var(--live);
+  margin-top: 2.4mm;
+  font-size: 11.8pt;
+  font-weight: 500;
 }
 
 .contact {
-  font: 400 7.9pt/1.6 "Geist Mono", monospace;
+  list-style: none;
   text-align: right;
-  color: var(--ink);
 }
 
 .summary {
-  margin: 4.5mm 0 1mm;
-  font-size: 9.5pt;
-  line-height: 1.5;
-  color: var(--ink);
-  max-width: 170mm;
+  margin: 4.4mm 0 5mm;
+  font-size: 10.8pt;
+  line-height: 1.48;
 }
 
-/* Sections: a narrow label column, then the content */
-
-.row {
-  display: grid;
-  grid-template-columns: 27mm 1fr;
-  gap: 0 4mm;
-  padding: 3.3mm 0;
-  border-top: 0.6pt solid var(--rule);
-}
-
-.row:first-of-type {
-  border-top: 0;
-}
-
-h2 {
-  font-size: 8.6pt;
-  font-weight: 600;
-  color: var(--ink);
-  padding-top: 0.4mm;
-}
-
-.job + .job {
-  margin-top: 3.4mm;
-}
-
-.job-head {
-  display: flex;
-  align-items: baseline;
-  gap: 2mm;
-}
-
+h2,
 h3 {
-  font-size: 9.6pt;
+  font-size: 11.2pt;
   font-weight: 600;
-  color: var(--ink);
+  line-height: 1.35;
 }
 
-.where {
-  color: var(--muted);
+article + article {
+  margin-top: 3.7mm;
 }
 
-.when,
-.url {
-  font: 400 7.6pt/1.4 "Geist Mono", monospace;
-  color: var(--muted);
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 6mm;
 }
 
-.when {
-  margin-left: auto;
+.head span {
   white-space: nowrap;
 }
 
-.lead {
-  margin-top: 0.6mm;
-  color: var(--muted);
+article ul {
+  margin: 0.9mm 0;
+  padding-left: 4.4mm;
 }
 
-.items {
-  margin-top: 1.8mm;
+article li {
+  margin-top: 0.45mm;
 }
 
-.items > li + li {
-  margin-top: 1.9mm;
-}
-
-.item-head {
-  display: flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 0 2mm;
-}
-
-.item-head .kind {
-  color: var(--muted);
-}
-
-.item-head .url {
-  margin-left: auto;
-}
-
-.item p {
-  margin-top: 0.3mm;
-}
-
-.roles > li + li {
-  margin-top: 1mm;
-}
-
-.roles .title {
-  color: var(--ink);
-  font-weight: 600;
-}
-
-.roles .dates {
-  font: 400 7.6pt "Geist Mono", monospace;
-  color: var(--muted);
-}
-
-.earlier {
+.more {
   display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 0.6mm 4mm;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 3.4mm 10mm;
+  margin-top: 4.4mm;
+  padding-top: 3.8mm;
+  border-top: 0.7pt solid #b9bec8;
 }
 
-.earlier .when,
-.facts .when {
-  margin-left: 0;
-  justify-self: end;
-}
-
-.skills {
-  display: grid;
-  grid-template-columns: 19mm 1fr;
-  gap: 1mm 3mm;
-}
-
-.skills dt {
-  color: var(--muted);
-}
-
-.facts {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 0.6mm 4mm;
+.more p + p {
+  margin-top: 1.2mm;
 }

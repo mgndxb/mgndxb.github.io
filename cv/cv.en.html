@@ -6,7 +6,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600&family=Geist+Mono&family=Unbounded:wght@700&display=block"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Unbounded:wght@700&display=block"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="cv.css" />
@@ -16,151 +16,90 @@
       <header class="top">
         <div>
           <h1>Magnus Kaur</h1>
-          <p class="role">Junior full-stack developer in Helsinki. <span class="now">Available now</span></p>
+          <p class="role">Junior full-stack developer in Helsinki. Available now.</p>
         </div>
         <ul class="contact">
+          <li><strong><a href="https://{{SITE}}">{{SITE}}</a></strong></li>
           <li><a href="mailto:magnuskaur.dev@gmail.com">magnuskaur.dev@gmail.com</a></li>
           <li>{{PHONE}}</li>
-          <li><a href="https://{{SITE}}">{{SITE}}</a></li>
           <li><a href="https://github.com/mgndxb">github.com/mgndxb</a></li>
         </ul>
       </header>
 
-      <p class="summary">
-        I build booking, payment and back-office systems that real businesses run on: seven products since 2024, six of
-        them live and three taking real card payments. Before that I ran a field-sales team of about 20 as COO, and built
-        the sales system that team still uses every day. I want a junior role on a team where I can learn from senior
-        engineers and grow fast.
-      </p>
+      <p class="summary">I design, build and run web products. Three beauty studios take their bookings on my platform, and about 20 sellers used the sales app I built at my last job. I&rsquo;ve mostly worked alone, so I&rsquo;m looking for a junior role in a team where I can focus on coding and learn from experienced developers.</p>
 
-      <section class="row">
-        <h2>Experience</h2>
+      <article>
+        <div class="head">
+          <h2>Coded for Beauty, my own product</h2>
+          <span>2026 to now, part-time</span>
+        </div>
+        <p>Booking software for beauty studios, sold as a monthly subscription. <a href="https://codedforbeauty.com">codedforbeauty.com</a></p>
+        <ul>
+          <li>Designed and built it alone: online booking, Stripe deposits, health forms, emails and a studio app.</li>
+          <li>Three live studios in England and Finland share one codebase and one database.</li>
+          <li>More than 1,300 automated tests, including that no studio can see another studio&rsquo;s clients.</li>
+          <li>PostgreSQL itself blocks double bookings, and the server sets every price.</li>
+        </ul>
+        <p>Next.js, TypeScript, PostgreSQL, Stripe, Cloudflare Workers, Vitest</p>
+      </article>
+      <article>
+        <div class="head">
+          <h2>Favesday, my own product</h2>
+          <span>11/2026 to now, part-time</span>
+        </div>
+        <p>A marketplace for choosing a beauty artist in London by their work, on a map. <a href="https://favesday.com">favesday.com</a></p>
+        <ul>
+          <li>Led the product and design: compared several complete looks before choosing one.</li>
+          <li>Artists choose how exact their place on the map is. The real address never reaches the browser.</li>
+        </ul>
+        <p>Next.js, TypeScript, PostgreSQL, MapLibre, Cloudflare Workers, Playwright</p>
+      </article>
+      <article>
+        <div class="head">
+          <h2>Flagsales Consulting Oy, Helsinki</h2>
+          <span>09/2025 to 10/2026</span>
+        </div>
+        <p>Seller, then team lead (01/2026), then COO (03/2026)</p>
+        <ul>
+          <li>Built the team&rsquo;s sales app. It replaced counting sales by hand from a WhatsApp chat.</li>
+          <li>About 20 sellers used it every working day for about a year, until the company closed.</li>
+          <li>As COO, ran the team&rsquo;s daily work: hiring, scheduling and staff issues.</li>
+        </ul>
+      </article>
+      <article>
+        <div class="head">
+          <h2>Client project: Lumos Energia</h2>
+          <span>2026</span>
+        </div>
+        <p>Customer booking and an internal calendar for a solar installer. The company has since closed.</p>
+      </article>
+      <article>
+        <h2>Projects you can open, with public code</h2>
+        <ul>
+          <li><a href="https://magnus.is-a.dev/flagsales-live/">FlagSales Live</a>: try to cheat the sales app, and the database says no. React, PostgreSQL</li>
+          <li><a href="https://magnus.is-a.dev/helsinki-live/">Helsinki Live</a>: every HSL bus, tram and metro on a live 3D map. React, MapLibre, MQTT</li>
+          <li><a href="https://magnus.is-a.dev/ai-receptionist/">AI Receptionist</a>: a Claude agent that books appointments, with its rules kept in code. AI SDK</li>
+        </ul>
+      </article>
+
+      <section class="more">
         <div>
-          <article class="job">
-            <div class="job-head">
-              <h3>Independent developer</h3>
-              <span class="where">Helsinki</span>
-              <span class="when">2024–now</span>
-            </div>
-            <p class="lead">Products I designed, built and shipped, for clients and for myself.</p>
-            <ul class="items">
-              <li class="item">
-                <div class="item-head">
-                  <b>FlagSales</b><span class="kind">Sales system for a field-sales team, paid client</span>
-                </div>
-                <p>
-                  Replaced counting sales by hand from a WhatsApp chat. Sellers sign in with a name and PIN and log each
-                  sale from a product list, and the system counts who sold what, and when. About 20 sellers have used it
-                  every day for over a year. Now rebuilding it from scratch after auditing my first version: roles
-                  enforced in PostgreSQL, 707 tests against a real database.
-                </p>
-              </li>
-              <li class="item">
-                <div class="item-head">
-                  <b>Defined PMU</b><span class="kind">Booking platform and studio app</span>
-                  <a class="url" href="https://definedpmu.com">definedpmu.com</a>
-                </div>
-                <p>
-                  A permanent makeup studio in Helsinki runs its whole business on it. Live availability, Stripe deposits
-                  with signed webhooks and automatic refunds, and double bookings blocked by PostgreSQL constraints.
-                  1,568 automated checks across ten test suites.
-                </p>
-              </li>
-              <li class="item">
-                <div class="item-head">
-                  <b>Coded for Beauty</b><span class="kind">My own product</span>
-                  <a class="url" href="https://codedforbeauty.com">codedforbeauty.com</a>
-                </div>
-                <p>
-                  Website, online booking and a studio app for beauty studios, sold for £99 a month and built on the
-                  Defined PMU stack. Brow Ink (browink.co.uk), a paying client in Nottingham, UK, runs on it.
-                </p>
-              </li>
-              <li class="item">
-                <div class="item-head">
-                  <b>Lumos Energia</b><span class="kind">Booking and scheduling, paid client</span>
-                  <a class="url" href="https://lumosenergia.fi">lumosenergia.fi</a>
-                </div>
-                <p>
-                  Customer booking and an internal scheduling calendar for a solar and energy installer, with overlap
-                  prevention on every slot.
-                </p>
-              </li>
-              <li class="item">
-                <p>
-                  <b>Lab, live with public code:</b> Helsinki Live, every HSL vehicle moving on a 3D map, read from
-                  the raw MQTT feed with my own client. FlagSales Live, where PostgreSQL in the browser refuses every
-                  attempt to cheat. AI Receptionist, a Claude agent whose booking rules are enforced in code and tested
-                  with evals.
-                </p>
-                <p>
-                  <b>Also:</b> CreatorMission (creatormission.com), a browser video editor I built to practise and
-                  shipped. Booking Conflict Engine, public code where PostgreSQL makes overlapping bookings impossible.
-                </p>
-              </li>
-            </ul>
-          </article>
-
-          <article class="job">
-            <div class="job-head">
-              <h3>Flagsales Consulting Oy</h3>
-              <span class="where">Helsinki</span>
-              <span class="when">09/2025–10/2026</span>
-            </div>
-            <ul class="roles items">
-              <li>
-                <span class="title">COO</span> <span class="dates">03/2026–10/2026</span><br />
-                Ran day-to-day operations for a field-sales team of about 20: scheduling, recruiting, interviews, hiring
-                and staff issues. Building the team's sales system (FlagSales, above) led to this promotion.
-              </li>
-              <li>
-                <span class="title">Team lead</span> <span class="dates">01/2026–02/2026</span> and
-                <span class="title">Seller</span> <span class="dates">09/2025–12/2025</span><br />
-                Sold Helen electricity contracts at stands around Helsinki and was promoted on results.
-              </li>
-            </ul>
-          </article>
-
-          <article class="job">
-            <div class="job-head">
-              <h3>Earlier work</h3>
-            </div>
-            <div class="earlier items">
-              <span><b>PostNord Oy</b>, B2B delivery driver</span><span class="when">04/2025–09/2025</span>
-              <span><b>K-Auto Herttoniemi</b>, vehicle mechanic</span><span class="when">2022–2024</span>
-              <span><b>Kilon Osuus-auto Oy</b>, delivery driver</span><span class="when">2021–2022</span>
-              <span><b>UPS Finland</b>, delivery driver</span><span class="when">2019–2020</span>
-            </div>
-          </article>
+          <h2>Skills</h2>
+          <p>TypeScript, React, Next.js, Node.js, PostgreSQL, Stripe, Tailwind CSS, Git, GitHub, automated testing, Cloudflare, Vercel</p>
+          <p>I work with AI coding agents (Claude Code) every day. They write much of the code. The design, data model, rules, review and testing are my job.</p>
         </div>
-      </section>
-
-      <section class="row">
-        <h2>Skills</h2>
-        <dl class="skills">
-          <dt>Every day</dt>
-          <dd>TypeScript, React, Next.js, PostgreSQL, Supabase, Tailwind CSS, Git and GitHub</dd>
-          <dt>Often</dt>
-          <dd>Stripe, Node.js, Vercel, Zod, Resend, Vitest, AI SDK, MapLibre</dd>
-          <dt>How I build</dt>
-          <dd>
-            AI coding agents (Claude Code) write much of the code. The requirements, data model, business rules, review,
-            tests and production checks are mine.
-          </dd>
-        </dl>
-      </section>
-
-      <section class="row">
-        <h2>Education</h2>
-        <div class="facts">
-          <span><b>Vantaa Vocational College Varia</b>, vehicle mechanic qualification</span>
-          <span class="when">2016–2019</span>
+        <div>
+          <h2>Earlier work</h2>
+          <p>Delivery driver, PostNord, 2025<br />Vehicle mechanic, K-Auto, 2022 to 2024<br />Delivery driver, Kilon Osuus-auto, 2021 to 2022<br />Delivery driver, UPS, 2019 to 2020</p>
         </div>
-      </section>
-
-      <section class="row">
-        <h2>Languages</h2>
-        <p>Finnish (native), English (fluent)</p>
+        <div>
+          <h2>Education</h2>
+          <p>Full Stack Open, University of Helsinki, online course, in progress<br />Vehicle mechanic, Vantaa Vocational College Varia, 2016 to 2019</p>
+        </div>
+        <div>
+          <h2>Languages</h2>
+          <p>Finnish (native), English (fluent)</p>
+        </div>
       </section>
     </main>
   </body>

@@ -5,7 +5,7 @@ import { useEffect, useSyncExternalStore } from "react";
 import { isFinePointer } from "@/lib/motion";
 import { sound } from "@/lib/sound";
 
-const INTERACTIVE = "a, button, select, summary, [role='tab'], [data-cursor]";
+const INTERACTIVE = "a, button, select, summary, [role='tab']";
 
 function useSoundEnabled() {
   return useSyncExternalStore(
@@ -15,8 +15,7 @@ function useSoundEnabled() {
   );
 }
 
-/** Equaliser bars that dance while sound is on and lie flat while it's off. */
-export function SoundToggle({ className = "" }: { className?: string }) {
+export function SoundToggle() {
   const enabled = useSoundEnabled();
 
   return (
@@ -24,26 +23,14 @@ export function SoundToggle({ className = "" }: { className?: string }) {
       type="button"
       data-sound-toggle
       aria-pressed={enabled}
+      aria-label="Sound"
       onClick={() => sound.toggle()}
-      className={`group flex h-11 items-center gap-2.5 rounded-full border border-line bg-surface/60 px-3.5 backdrop-blur-xl transition-colors duration-300 hover:border-white/25 ${className}`}
+      className="grid size-11 place-items-center rounded-full transition-colors duration-200 hover:bg-white/15"
     >
-      <span aria-hidden className="flex h-3.5 items-end gap-[2px]">
-        {[0, 1, 2, 3].map((bar) => (
-          <span
-            key={bar}
-            className="w-[2px] origin-bottom rounded-full bg-bone transition-transform duration-500"
-            style={{
-              height: "100%",
-              transform: enabled ? undefined : "scaleY(0.22)",
-              animation: enabled ? `eq ${0.9 + bar * 0.23}s ease-in-out ${bar * -0.31}s infinite alternate` : "none",
-            }}
-          />
-        ))}
-      </span>
-      <span className="font-mono text-[11px] text-ash transition-colors group-hover:text-bone">
-        <span className="sr-only">Sound </span>
-        {enabled ? "On" : "Off"}
-      </span>
+      <svg aria-hidden width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor" />
+        {enabled ? <path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11" /> : <path d="M16 9.5l5 5M21 9.5l-5 5" />}
+      </svg>
     </button>
   );
 }
