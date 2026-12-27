@@ -184,8 +184,8 @@ export default function FavesdayCase() {
           </section>
 
           <p className="mt-16 flex flex-wrap gap-x-8 gap-y-3 text-[20px]">
-            <Link href="/flagsales" className="text-link text-wine">
-              Next: FlagSales
+            <Link href="/#vikailmoitus" className="text-link text-wine">
+              Next: who can&rsquo;t wait?
             </Link>
             <a href="https://favesday.com" className="text-link text-wine">
               Visit favesday.com

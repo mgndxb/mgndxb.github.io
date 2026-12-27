@@ -6,7 +6,7 @@ import { Opening } from "@/components/opening";
 import { Story } from "@/components/story";
 import { CodedForBeauty } from "@/components/worlds/coded-for-beauty";
 import { Favesday, FavesdayCaseLink } from "@/components/worlds/favesday";
-import { FlagSales } from "@/components/worlds/flagsales";
+import { Vikailmoitus } from "@/components/worlds/vikailmoitus";
 
 export default function Home() {
   return (
@@ -22,7 +22,7 @@ export default function Home() {
           <CodedForBeauty />
           <Favesday />
           <FavesdayCaseLink />
-          <FlagSales />
+          <Vikailmoitus />
         </div>
         <MoreWork />
         <Story />

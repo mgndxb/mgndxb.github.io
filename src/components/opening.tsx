@@ -99,7 +99,7 @@ export function Opening() {
           </div>
         </div>
 
-        <div className="stage-layer flex items-end bg-flame pb-20 text-soot lg:pb-0">
+        <div className="stage-layer flex items-end bg-plaster pb-20 text-dusk lg:pb-0">
           <p aria-hidden className="stage-name stage-copy">
             {site.name}
           </p>
@@ -107,24 +107,20 @@ export function Opening() {
             aria-hidden
             className="absolute top-[38svh] right-8 left-[calc(var(--cut-b)+2rem)] hidden min-w-[calc(29vw-4rem)] flex-col gap-3.5 lg:flex"
           >
-            <code className="rounded-2xl bg-soot px-5 py-4 text-[16px] leading-normal text-[#ffd9cf]">
-              insert into sales (seller, price)
-              <br />
-              values (&apos;me&apos;, 999);
-            </code>
-            <p className="self-end rounded-2xl bg-white px-5 py-3.5 text-[19px] font-semibold">Permission denied.</p>
-            <code className="rounded-2xl bg-soot px-5 py-4 text-[16px] leading-normal text-[#ffd9cf] [@media(height<790px)]:hidden">
-              select pin from sellers;
-            </code>
-            <p className="self-end rounded-2xl bg-white px-5 py-3.5 text-[19px] font-semibold [@media(height<790px)]:hidden">Denied again.</p>
+            <p className="self-start rounded-2xl bg-dusk px-5 py-3.5 text-[19px] text-white">Vettä valuu keittiön lattialle!</p>
+            <p className="self-end rounded-2xl bg-white px-5 py-3.5 text-[19px] font-semibold">On call, there within the hour.</p>
+            <p dir="rtl" lang="ar" className="self-start rounded-2xl bg-dusk px-5 py-3.5 text-[19px] text-white [@media(height<790px)]:hidden">
+              المصعد لا يعمل
+            </p>
+            <p className="self-end rounded-2xl bg-white px-5 py-3.5 text-[19px] font-semibold [@media(height<790px)]:hidden">Four neighbours told us already.</p>
           </div>
           <div className={`${caption} lg:left-(--cut-b) lg:w-[calc(100%-var(--cut-b))] lg:max-w-[29rem]`}>
-            <h2 className="text-[26px] leading-tight font-semibold tracking-[-0.02em] lg:text-[30px]">FlagSales</h2>
+            <h2 className="text-[26px] leading-tight font-semibold tracking-[-0.02em] lg:text-[30px]">Vikailmoitus</h2>
             <p className="mt-1 mb-2 text-[16px] lg:mb-3 lg:text-[17px]">
-              The sales app about 20 of my colleagues used every working day.
+              A fault desk for tenants. AI reads the message, code decides what&rsquo;s urgent.
             </p>
-            <a href="#flagsales" className={bandLink}>
-              Try to cheat it
+            <a href="#vikailmoitus" className={bandLink}>
+              Pick who can&rsquo;t wait
             </a>
           </div>
         </div>

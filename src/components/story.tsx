@@ -6,7 +6,7 @@ import { gsap, ScrollTrigger, useGSAP } from "@/lib/motion";
 
 /**
  * My jobs and my code as two lines on a transit map. They run side by side from 2024 and become
- * one at Flagsales, where I built the app the team worked with. On large screens the map moves
+ * one when code becomes the job. On large screens the map moves
  * sideways as you scroll; on phones and with reduced motion it is a plain list with the same lines.
  */
 type Line = "jobs" | "code" | "both";
@@ -17,21 +17,22 @@ const STOPS: { x: number; line: Line; side: "up" | "down"; when: string; title: 
   { x: 1150, line: "jobs", side: "up", when: "2022", title: "Mechanic at K-Auto", text: "Two years in the workshop in Herttoniemi." },
   { x: 1400, line: "code", side: "down", when: "2024", title: "I build my first app", text: "From here on, there are two lines." },
   { x: 1740, line: "jobs", side: "up", when: "April 2025", title: "Driver at PostNord", text: "Deliveries to businesses." },
-  { x: 2170, line: "both", side: "down", when: "September 2025", title: "Seller at Flagsales", text: "I sell electricity contracts at stands around Helsinki. About two months in, I build the team its own sales app." },
-  { x: 2560, line: "both", side: "up", when: "March 2026", title: "COO, six months later", text: "I run a team of about 20: hiring, shifts and the daily work." },
+  { x: 2170, line: "jobs", side: "up", when: "September 2025", title: "Seller at Flagsales", text: "Electricity contracts, at stands around Helsinki." },
+  { x: 2560, line: "jobs", side: "up", when: "March 2026", title: "COO, six months later", text: "I run a team of about 20: hiring, shifts and the daily work." },
   { x: 2950, line: "both", side: "down", when: "2026", title: "Coded for Beauty", text: "One studio's booking system becomes a platform. Three studios run on it today." },
   { x: 3330, line: "both", side: "up", when: "November 2026", title: "Favesday goes live", text: "Eight days from the first commit." },
+  { x: 3710, line: "both", side: "down", when: "December 2026", title: "A fault desk for tenants", text: "AI reads, code decides." },
 ];
 
-const WIDTH = 5000;
+const WIDTH = 5250;
 const START = 150;
-const END = 4150;
+const END = 4400;
 const JOBS_Y = 240;
 const CODE_Y = 372;
 const JOINED_Y = 306;
 
 /** Where the two lines start bending toward each other. */
-const MERGE = 1950;
+const MERGE = 2740;
 
 /** Where the jobs line is at a given x, so the marker can ride it. */
 function lineY(x: number) {

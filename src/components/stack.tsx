@@ -8,7 +8,7 @@ import { sound } from "@/lib/sound";
 const PROJECTS = [
   { id: "cfb", name: "Coded for Beauty", color: "#1f3bb3" },
   { id: "fav", name: "Favesday", color: "#a3214a" },
-  { id: "flag", name: "FlagSales", color: "#c8330f" },
+  { id: "vika", name: "Vikailmoitus", color: "#a85a00" },
   { id: "hel", name: "Helsinki Live", color: "#0a7a45" },
   { id: "ai", name: "AI Receptionist", color: "#7a2bb5" },
 ] as const;
@@ -16,21 +16,23 @@ const PROJECTS = [
 type ProjectId = (typeof PROJECTS)[number]["id"];
 
 const TOOLS: [name: string, usedIn: ProjectId[]][] = [
-  ["TypeScript", ["cfb", "fav", "flag", "hel", "ai"]],
-  ["React", ["cfb", "fav", "flag", "hel", "ai"]],
-  ["Next.js", ["cfb", "fav", "flag"]],
-  ["PostgreSQL", ["cfb", "fav", "flag"]],
+  ["TypeScript", ["cfb", "fav", "vika", "hel", "ai"]],
+  ["React", ["cfb", "fav", "vika", "hel", "ai"]],
+  ["Next.js", ["cfb", "fav"]],
+  ["PostgreSQL", ["cfb", "fav"]],
   ["Stripe", ["cfb", "fav"]],
-  ["Tailwind CSS", ["fav", "flag", "hel", "ai"]],
+  ["Tailwind CSS", ["fav", "vika", "hel", "ai"]],
   ["Cloudflare Workers", ["cfb", "fav"]],
-  ["Supabase", ["flag"]],
+  // From the sales app I built at work, which isn't shown here.
+  ["Supabase", []],
   ["MapLibre", ["fav", "hel"]],
-  ["AI SDK", ["ai"]],
+  ["AI SDK", ["vika", "ai"]],
+  ["MCP", ["vika"]],
   ["MQTT", ["hel"]],
-  ["Zod", ["fav", "ai"]],
-  ["Vitest", ["cfb", "fav", "flag", "hel", "ai"]],
+  ["Zod", ["fav", "vika", "ai"]],
+  ["Vitest", ["cfb", "fav", "vika", "hel", "ai"]],
   ["Playwright", ["fav"]],
-  ["Claude Code", ["cfb", "fav", "flag", "hel", "ai"]],
+  ["Claude Code", ["cfb", "fav", "vika", "hel", "ai"]],
 ];
 
 export function Stack() {
