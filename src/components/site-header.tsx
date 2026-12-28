@@ -107,7 +107,7 @@ export function SiteHeader() {
         className="fixed inset-x-0 top-0 z-50 transition-[background-color,backdrop-filter] duration-500 data-[menu=true]:bg-transparent data-[menu=true]:backdrop-blur-none data-[scrolled=true]:bg-void/55 data-[scrolled=true]:backdrop-blur-xl"
       >
         <div className="gutter relative z-10 flex h-[68px] items-center justify-between gap-4">
-          <a href="#top" className="flex items-center gap-3" aria-label={`${site.name}, back to top`}>
+          <a href="#top" className="flex items-center gap-3" aria-label={`MK ${site.name}, back to top`}>
             <span className="display grid size-9 place-items-center rounded-full bg-bone text-[12px] font-bold tracking-[-0.04em] text-void">
               MK
             </span>

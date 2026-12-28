@@ -8,7 +8,7 @@ import { SoundToggle } from "./sound";
 export function CaseHeader() {
   return (
     <header className="gutter absolute inset-x-0 top-0 z-50 flex h-[68px] items-center justify-between gap-4">
-      <Link href="/" className="flex items-center gap-3" aria-label={`${site.name}, home`}>
+      <Link href="/" className="flex items-center gap-3" aria-label={`MK ${site.name}, home`}>
         <span className="display grid size-9 place-items-center rounded-full bg-bone text-[12px] font-bold tracking-[-0.04em] text-void">
           MK
         </span>

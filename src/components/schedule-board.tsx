@@ -448,7 +448,7 @@ export function ScheduleBoard() {
                         onClick={(event) => {
                           if (event.detail === 0) dispatch({ type: "cancel", id: booking.id });
                         }}
-                        aria-label={`${booking.label}, ${laneLabel}, ${formatRange(booking)}. Cancel this booking.`}
+                        aria-label={`${booking.label} ${formatRange(booking)}, ${laneLabel}. Cancel this booking.`}
                       >
                         {content}
                       </button>

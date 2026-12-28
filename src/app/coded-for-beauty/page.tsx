@@ -61,7 +61,7 @@ export default function CodedForBeautyCase() {
       <CaseHeader />
       <main className="bg-[#070b1f]">
         <header className="relative overflow-hidden">
-          <img src="/cfb/night-hills.webp" alt="" width={1672} height={541} className="absolute inset-0 h-full w-full object-cover" />
+          <img src="/cfb/night-hills.webp" alt="" width={1672} height={541} fetchPriority="high" className="absolute inset-0 h-full w-full object-cover" />
           <div aria-hidden className="absolute inset-0 bg-linear-to-t from-[#070b1f] to-transparent to-70%" />
           <div className="gutter relative mx-auto max-w-[100rem] pt-20 lg:pt-32">
             <h1 className="display text-[clamp(2.4rem,6.6vw,7rem)] font-bold leading-[0.98] max-w-[12ch]">One platform, three very different studios</h1>
