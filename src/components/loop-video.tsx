@@ -34,16 +34,26 @@ export function LoopVideo({ loop, className = "" }: { loop: Loop; className?: st
       { threshold: 0.05 },
     );
     visible.observe(video);
+
+    // A browser sometimes gives up on the very first frame. One more try, in the other format, is enough.
+    const tryOther = () => {
+      if (!video.error || video.dataset.retried) return;
+      video.dataset.retried = "true";
+      video.src = video.currentSrc.endsWith(".mp4") ? loop.webm : loop.mp4;
+      if (video.getBoundingClientRect().top < innerHeight && video.getBoundingClientRect().bottom > 0) video.play().catch(() => undefined);
+    };
+    video.addEventListener("error", tryOther);
     return () => {
       approach.disconnect();
       visible.disconnect();
+      video.removeEventListener("error", tryOther);
     };
-  }, []);
+  }, [loop]);
 
   return (
     <video ref={ref} muted loop playsInline preload="none" poster={near ? loop.poster : undefined} aria-hidden className={className}>
-      <source src={loop.webm} type="video/webm" />
       <source src={loop.mp4} type="video/mp4" />
+      <source src={loop.webm} type="video/webm" />
     </video>
   );
 }
