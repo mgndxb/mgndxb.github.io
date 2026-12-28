@@ -2,10 +2,12 @@ import { codeRepo, codeSamples } from "@/content/code-samples";
 import { highlight } from "@/lib/highlight";
 
 import { CodeTabs } from "./code-tabs";
+import { Magnetic } from "./motion/magnetic";
+import { SplitReveal } from "./motion/split-reveal";
 import { ScheduleBoard } from "./schedule-board";
 
 /**
- * The idea behind all the booking work, as something to play with, then the
+ * The rule behind all the booking work, as something to play with, then the
  * real code it comes from. Highlighting runs at build time, so visitors get plain HTML.
  */
 export async function Engine() {
@@ -21,28 +23,46 @@ export async function Engine() {
   );
 
   return (
-    <section aria-labelledby="engine-title" className="text-bone">
-      <h2 id="engine-title" className="case-title">
-        Try to double-book
-      </h2>
-      <p className="case-text mt-5">
-        Two clients tap the same time at the same moment. Checking &quot;is it free?&quot; first isn&apos;t enough, because
-        both checks can say yes. So the rule lives in the database, which refuses the second one as it&apos;s written.
-        Drag across a row, or send two requests at once.
-      </p>
-      <div className="mt-10">
-        <ScheduleBoard />
-      </div>
+    <section id="code" className="relative overflow-hidden pt-[clamp(5rem,13vh,9rem)] pb-[clamp(3rem,7vh,5rem)]">
+      <div
+        aria-hidden
+        className="pointer-events-none absolute top-[10%] left-1/2 size-[80vw] -translate-x-1/2 rounded-full"
+        style={{ background: "radial-gradient(closest-side, rgb(70 227 155 / 0.13), transparent)" }}
+      />
+      <div className="gutter relative">
+        <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+          <SplitReveal className="display text-[clamp(2.3rem,6.4vw,6.8rem)] font-bold">
+            Try to
+            <br />
+            double&#8209;book
+          </SplitReveal>
+          <p className="max-w-[42ch] text-[clamp(1.08rem,1.35vw,1.25rem)] leading-[1.5] text-bone/85 lg:pb-3">
+            Two people tap the same time at the same moment. Only one of them can get it. Drag across a row, or start a
+            race, and watch the database say no.
+          </p>
+        </div>
 
-      <h3 className="mt-[clamp(4rem,10vh,7rem)] text-[clamp(1.6rem,2.6vw,2.4rem)] font-semibold tracking-[-0.035em]">The real code</h3>
-      <p className="case-text mt-3">
-        My clients&apos; code is private, so here is a small public version of the same idea, with tests that recreate the
-        race.{" "}
-        <a href={codeRepo} className="text-link">
-          Open the repository
-        </a>
-      </p>
-      <CodeTabs samples={samples} />
+        <div className="mt-14">
+          <ScheduleBoard />
+        </div>
+
+        <div className="mt-[clamp(4rem,10vh,6.5rem)] flex flex-wrap items-end justify-between gap-6">
+          <div className="max-w-[44rem]">
+            <h3 className="display text-[clamp(1.8rem,3.6vw,3.2rem)] font-semibold">The real code</h3>
+            <p className="mt-4 text-[17px] text-bone/75">
+              My clients&apos; code is private, so I made a small public version of the same idea. PostgreSQL itself refuses
+              the overlap, and the tests recreate the race.
+            </p>
+          </div>
+          <Magnetic>
+            <a href={codeRepo} target="_blank" rel="noreferrer" className="pill pill-ghost">
+              Open it on GitHub
+            </a>
+          </Magnetic>
+        </div>
+
+        <CodeTabs samples={samples} />
+      </div>
     </section>
   );
 }

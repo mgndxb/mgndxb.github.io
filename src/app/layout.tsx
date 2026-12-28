@@ -16,7 +16,7 @@ const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"]
 
 const title = `${site.name}, ${site.role.toLowerCase()} in ${site.city}`;
 const description =
-  "I design, build and run web products. Three of them are here to try. Looking for a junior developer job in Helsinki or remote.";
+  "I design, build and run web products. Three beauty studios take their bookings on mine. Looking for a junior developer job in Helsinki or remote.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0a1230",
+  themeColor: "#060607",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
@@ -50,6 +50,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
         <SoundEffects />
         <SoundTuner />
         {children}
+        <div className="grain" aria-hidden />
       </body>
     </html>
   );

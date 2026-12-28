@@ -37,7 +37,7 @@ export function CopyEmailButton({ email }: { email: string }) {
   }
 
   return (
-    <button type="button" onClick={copy} className="pill min-w-[12rem]">
+    <button type="button" onClick={copy} className="pill pill-ghost min-w-[11rem] justify-center">
       <span className="swap-label" data-swapping={swapping}>
         {copied ? "Copied" : "Copy address"}
       </span>

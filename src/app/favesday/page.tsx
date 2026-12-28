@@ -1,11 +1,11 @@
 /* eslint-disable @next/next/no-img-element -- static export serves these images as-is */
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ViewTransition } from "react";
 
+import { CaseHeader } from "@/components/case-header";
 import { Contact } from "@/components/contact";
+import { Intro } from "@/components/intro";
 import { SmoothScroll } from "@/components/motion/smooth-scroll";
-import { Nav } from "@/components/nav";
 import { site } from "@/content/site";
 
 export const metadata: Metadata = {
@@ -51,17 +51,17 @@ const decisions = [
 export default function FavesdayCase() {
   return (
     <>
+      <Intro />
       <SmoothScroll />
-      <Nav />
-      <main className="bg-white text-plum">
-        <header className="bg-petal">
+      <CaseHeader />
+      <main>
+        <header style={{ background: "radial-gradient(90% 120% at 80% 0%, rgb(163 33 74 / 0.5), transparent 70%)" }}>
           <div className="gutter mx-auto max-w-[100rem] pt-20 lg:pt-32">
-            <h1 className="world-title max-w-[13ch]">Choose the artist by the work</h1>
-            <p className="case-text mt-7">
+            <h1 className="display text-[clamp(2.4rem,6.6vw,7rem)] font-bold leading-[0.98] max-w-[13ch]">Choose the artist by the work</h1>
+            <p className="text-[clamp(1.12rem,1.45vw,1.35rem)] leading-[1.55] max-w-[56ch] mt-7">
               If someone tattoos your lips, you live with it for years. But most directories show you stars and
               discounts. Favesday shows healed results, prices and a map, and gets out of the way.
             </p>
-            <ViewTransition name="case-favesday" share="morph" default="none">
               <img
                 src="/favesday/explore.webp"
                 alt="Favesday's search: artists' work on the left, a map of London with prices on the right"
@@ -69,45 +69,44 @@ export default function FavesdayCase() {
                 height={1125}
                 className="mt-14 w-full rounded-t-[22px] shadow-[0_30px_90px_rgb(74_20_40/0.18)]"
               />
-            </ViewTransition>
           </div>
         </header>
 
         <div className="gutter mx-auto max-w-[100rem] pb-[clamp(5rem,13vh,9rem)]">
-          <p className="pt-4 text-[16px] text-[#5d4c52]">
+          <p className="pt-4 text-[16px] text-ash">
             The artists on this page are samples with licensed photos, made for designing and testing. They&apos;re never
             shown on the real site.
           </p>
-          <dl className="mt-8 grid gap-x-8 gap-y-6 border-t-2 border-plum pt-8 sm:grid-cols-2 lg:grid-cols-4">
+          <dl className="mt-8 grid gap-x-8 gap-y-6 border-t border-line pt-8 sm:grid-cols-2 lg:grid-cols-4">
             {facts.map(([label, value]) => (
               <div key={label}>
                 <dt className="font-semibold">{label}</dt>
-                <dd className="mt-1 text-[#4d3f44]">{value}</dd>
+                <dd className="mt-1 text-bone/75">{value}</dd>
               </div>
             ))}
           </dl>
 
           <section aria-labelledby="looks" className="mt-[clamp(5rem,13vh,9rem)]">
-            <h2 id="looks" className="case-title">
+            <h2 id="looks" className="display text-[clamp(1.9rem,4vw,4.2rem)] font-bold leading-[1]">
               Five looks before the right one
             </h2>
-            <p className="case-text mt-5">
+            <p className="text-[clamp(1.12rem,1.45vw,1.35rem)] leading-[1.55] max-w-[56ch] mt-5">
               I didn&apos;t like the first version. So I compared three completely different directions side by side, took the
               best parts of two and kept going until it felt like a product, not a magazine.
             </p>
             <ol className="mt-12 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-6">
               {looks.map((look, index) => (
                 <li key={look.src} className={index < 2 ? "lg:col-span-3" : "lg:col-span-2"}>
-                  <img src={look.src} alt="" width={960} height={600} loading="lazy" className="w-full rounded-xl border border-[#eadde1]" />
+                  <img src={look.src} alt="" width={960} height={600} loading="lazy" className="w-full rounded-xl border border-line" />
                   <h3 className="mt-4 text-[22px] font-semibold tracking-[-0.02em]">{look.name}</h3>
-                  <p className="text-[#4d3f44]">{look.text}</p>
+                  <p className="text-bone/75">{look.text}</p>
                 </li>
               ))}
             </ol>
           </section>
 
           <section aria-labelledby="now" className="mt-[clamp(5rem,13vh,9rem)]">
-            <h2 id="now" className="case-title max-w-[18ch]">
+            <h2 id="now" className="display text-[clamp(1.9rem,4vw,4.2rem)] font-bold leading-[1] max-w-[18ch]">
               What stayed: the map, one bold typeface and a dot
             </h2>
             <img
@@ -116,7 +115,7 @@ export default function FavesdayCase() {
               width={1440}
               height={900}
               loading="lazy"
-              className="mt-12 w-full rounded-[22px] border border-[#eadde1]"
+              className="mt-12 w-full rounded-[22px] border border-line"
             />
             <div className="mt-10 grid gap-x-16 gap-y-8 lg:grid-cols-3">
               <p>
@@ -141,7 +140,7 @@ export default function FavesdayCase() {
               width={1440}
               height={900}
               loading="lazy"
-              className="w-full rounded-[22px] border border-[#eadde1]"
+              className="w-full rounded-[22px] border border-line"
             />
             <img
               src="/favesday/phone-list.webp"
@@ -149,29 +148,29 @@ export default function FavesdayCase() {
               width={585}
               height={1266}
               loading="lazy"
-              className="mx-auto w-full max-w-[20rem] rounded-[44px] border-[7px] border-plum"
+              className="mx-auto w-full max-w-[20rem] rounded-[44px] border-[7px] border-[#2c2c32]"
             />
           </section>
 
           <section aria-labelledby="trust" className="mt-[clamp(5rem,13vh,9rem)]">
-            <h2 id="trust" className="case-title">
+            <h2 id="trust" className="display text-[clamp(1.9rem,4vw,4.2rem)] font-bold leading-[1]">
               Built so you can trust it
             </h2>
             <div className="mt-12 grid gap-x-16 gap-y-12 lg:grid-cols-2">
               {decisions.map((decision) => (
                 <div key={decision.title}>
                   <h3 className="text-[26px] leading-tight font-semibold tracking-[-0.03em]">{decision.title}</h3>
-                  <p className="case-text mt-3 text-[#4d3f44]">{decision.text}</p>
+                  <p className="text-[clamp(1.12rem,1.45vw,1.35rem)] leading-[1.55] max-w-[56ch] mt-3 text-bone/75">{decision.text}</p>
                 </div>
               ))}
             </div>
           </section>
 
           <section aria-labelledby="learned" className="mt-[clamp(5rem,13vh,9rem)] grid gap-x-16 gap-y-6 lg:grid-cols-2">
-            <h2 id="learned" className="case-title">
+            <h2 id="learned" className="display text-[clamp(1.9rem,4vw,4.2rem)] font-bold leading-[1]">
               What I learned
             </h2>
-            <div className="case-text space-y-5">
+            <div className="text-[clamp(1.12rem,1.45vw,1.35rem)] leading-[1.55] max-w-[56ch] space-y-5">
               <p>
                 Building got fast. Choosing is the hard part. AI agents wrote the code from my briefs, so my real work
                 was deciding what to keep, what to cut and what to say no to.
@@ -184,10 +183,10 @@ export default function FavesdayCase() {
           </section>
 
           <p className="mt-16 flex flex-wrap gap-x-8 gap-y-3 text-[20px]">
-            <Link href="/#vikailmoitus" className="text-link text-wine">
-              Next: who can&rsquo;t wait?
+            <Link href="/#lab" className="link">
+              Back to my other projects
             </Link>
-            <a href="https://favesday.com" className="text-link text-wine">
+            <a href="https://favesday.com" className="link">
               Visit favesday.com
             </a>
           </p>

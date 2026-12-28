@@ -1,32 +1,49 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
+import type { Loop } from "@/content/projects";
 import { prefersReducedMotion } from "@/lib/motion";
 
-/** A recorded loop of the real app. It only plays while on screen, and never for reduced motion. */
-export function LoopVideo({ name, className = "" }: { name: string; className?: string }) {
+/** A recorded loop. It only plays while it's on screen, and never for reduced motion. */
+export function LoopVideo({ loop, className = "" }: { loop: Loop; className?: string }) {
   const ref = useRef<HTMLVideoElement>(null);
+  // Even the poster waits until it's a screen or so away, so it never competes with the top of the page.
+  const [near, setNear] = useState(false);
 
   useEffect(() => {
     const video = ref.current;
-    if (!video || prefersReducedMotion()) return;
+    if (!video) return;
+    const approach = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry?.isIntersecting) return;
+        setNear(true);
+        approach.disconnect();
+      },
+      { rootMargin: "1200px" },
+    );
+    approach.observe(video);
+    if (prefersReducedMotion()) return () => approach.disconnect();
+
     video.muted = true;
-    const observer = new IntersectionObserver(
+    const visible = new IntersectionObserver(
       ([entry]) => {
         if (entry?.isIntersecting) video.play().catch(() => undefined);
         else video.pause();
       },
-      { threshold: 0.2 },
+      { threshold: 0.05 },
     );
-    observer.observe(video);
-    return () => observer.disconnect();
+    visible.observe(video);
+    return () => {
+      approach.disconnect();
+      visible.disconnect();
+    };
   }, []);
 
   return (
-    <video ref={ref} muted loop playsInline preload="none" poster={`/work/${name}-poster.webp`} aria-hidden className={className}>
-      <source src={`/work/${name}.webm`} type="video/webm" />
-      <source src={`/work/${name}.mp4`} type="video/mp4" />
+    <video ref={ref} muted loop playsInline preload="none" poster={near ? loop.poster : undefined} aria-hidden className={className}>
+      <source src={loop.webm} type="video/webm" />
+      <source src={loop.mp4} type="video/mp4" />
     </video>
   );
 }

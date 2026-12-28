@@ -4,18 +4,23 @@ import { useEffect, useRef } from "react";
 
 import { gsap, isFinePointer } from "@/lib/motion";
 
-const INTERACTIVE = "a, button, select, summary, label, [role='tab']";
+const INTERACTIVE = "a, button, select, summary, label, [role='tab'], [data-cursor-link]";
 
-/** A dot that tracks the pointer exactly and a ring that follows with lag. Text fields keep the normal cursor. */
+/**
+ * A dot that tracks the pointer exactly and a ring that follows with lag.
+ * Elements with `data-cursor="Label"` turn the ring into a labelled disc.
+ */
 export function Cursor() {
   const dotRef = useRef<HTMLDivElement>(null);
   const ringRef = useRef<HTMLDivElement>(null);
+  const labelRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
     if (!isFinePointer()) return;
     const dot = dotRef.current;
     const ring = ringRef.current;
-    if (!dot || !ring) return;
+    const label = labelRef.current;
+    if (!dot || !ring || !label) return;
 
     const root = document.documentElement;
     root.classList.add("has-cursor");
@@ -28,14 +33,23 @@ export function Cursor() {
 
     function onMove(event: PointerEvent) {
       if (event.pointerType !== "mouse") return;
-      const target = event.target as Element | null;
-      root.classList.toggle("cursor-visible", !target?.closest("input, select"));
+      root.classList.add("cursor-visible");
       dotX(event.clientX);
       dotY(event.clientY);
       ringX(event.clientX);
       ringY(event.clientY);
-      if (target?.closest(INTERACTIVE)) ring!.dataset.state = "link";
-      else delete ring!.dataset.state;
+
+      const target = event.target as Element | null;
+      const labelled = target?.closest<HTMLElement>("[data-cursor]");
+      const state = labelled ? "label" : target?.closest(INTERACTIVE) ? "link" : null;
+      if (labelled) label!.textContent = labelled.dataset.cursor ?? "";
+      if (state) {
+        ring!.dataset.state = state;
+        root.dataset.cursorState = state;
+      } else {
+        delete ring!.dataset.state;
+        delete root.dataset.cursorState;
+      }
     }
 
     const hide = () => root.classList.remove("cursor-visible");
@@ -49,6 +63,7 @@ export function Cursor() {
 
     return () => {
       root.classList.remove("has-cursor", "cursor-visible");
+      delete root.dataset.cursorState;
       window.removeEventListener("pointermove", onMove);
       window.removeEventListener("pointerdown", press);
       window.removeEventListener("pointerup", release);
@@ -58,7 +73,9 @@ export function Cursor() {
 
   return (
     <div aria-hidden>
-      <div ref={ringRef} className="cursor-ring" />
+      <div ref={ringRef} className="cursor-ring">
+        <span ref={labelRef} className="cursor-label" />
+      </div>
       <div ref={dotRef} className="cursor-dot" />
     </div>
   );

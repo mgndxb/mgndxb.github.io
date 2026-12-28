@@ -2,19 +2,17 @@
 
 My personal site: https://magnus.is-a.dev
 
-Two live products and one AI demo, and the page changes its whole look for each one.
+A dark showroom with four real products, a booking board you can try to break, two AI demos and my story.
 
-- **Opening.** My name runs across three worlds. The cuts follow the pointer, and scrolling lets the first world take the whole screen. It is plain CSS: three clipped layers and two animated custom properties. See [`src/components/opening.tsx`](src/components/opening.tsx) and `.stage` in [`src/app/globals.css`](src/app/globals.css).
-- **Coded for Beauty.** Type a studio name and see it on a client's phone. The [case study](src/app/coded-for-beauty/page.tsx) has a board where you can try to double-book. Its rule is in [`src/lib/schedule.ts`](src/lib/schedule.ts), with tests in [`src/lib/schedule.test.ts`](src/lib/schedule.test.ts).
-- **Favesday.** Choose how much of an address the map may show. The [case study](src/app/favesday/page.tsx) walks through the five looks it took.
-- **Vikailmoitus.** Six tenants write at once. Pick the ones that can't wait, then see what the code says. The real thing has [its own page](https://magnus.is-a.dev/vikailmoitus/) with a live AI. See [`src/components/worlds/wait-demo.tsx`](src/components/worlds/wait-demo.tsx).
-- **How I got here.** My jobs and my code as two transit lines that become one. See [`src/components/story.tsx`](src/components/story.tsx).
-- **What I work with.** Pick a project and see what it runs on. See [`src/components/stack.tsx`](src/components/stack.tsx).
-- **Sound.** A quiet generative score and interface sounds, made live with the Web Audio API. It starts on the first click, tap or key press, and the speaker button turns it off. See [`src/lib/sound.ts`](src/lib/sound.ts).
+- **The name.** Drawn in WebGL2 from tens of thousands of dots. They dodge the pointer, blow apart when you scroll, and a light in the projects' own colours passes over them. The shaders are in [`src/lib/particles.ts`](src/lib/particles.ts).
+- **The showroom.** One pinned scene per product. Each one stands still while its real page scrolls inside the browser window, then the room slides to the next. It's a single GSAP timeline driven by scrolling. On phones, and with reduced motion, the scenes stack instead. See [`src/components/showroom/showroom.tsx`](src/components/showroom/showroom.tsx).
+- **Try to double-book.** The rule is in [`src/lib/schedule.ts`](src/lib/schedule.ts), with tests in [`src/lib/schedule.test.ts`](src/lib/schedule.test.ts). The same idea in PostgreSQL is in [booking-conflict-engine](https://github.com/mgndxb/booking-conflict-engine).
+- **Sound.** A quiet generative score and interface sounds, made live with the Web Audio API, no audio files. Every sound takes its notes from the chord that's playing. It starts on the first click, tap or key press, and the button in the header turns it off for good. See [`src/lib/sound.ts`](src/lib/sound.ts).
+- **Two longer stories.** How I built [Coded for Beauty](src/app/coded-for-beauty/page.tsx) and how I designed [Favesday](src/app/favesday/page.tsx).
 
 ## Stack
 
-Next.js (static export), React, TypeScript, Tailwind CSS, GSAP ScrollTrigger, Lenis, Shiki and Vitest. Hosted on GitHub Pages.
+Next.js (static export), React, TypeScript, Tailwind CSS, GSAP, Lenis, WebGL2, Shiki and Vitest. Hosted on GitHub Pages.
 
 ## Run it
 

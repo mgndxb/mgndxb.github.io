@@ -361,7 +361,7 @@ export function ScheduleBoard() {
     >
       <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-3 px-4 pt-4 sm:px-6 sm:pt-5">
         <div>
-          <p className="font-semibold">Saturday 5 September</p>
+          <p className="font-semibold">Saturday 16 January</p>
           <p className="text-[14px] text-ash">
             Drag across a row to book. Click a green booking to cancel it.
           </p>

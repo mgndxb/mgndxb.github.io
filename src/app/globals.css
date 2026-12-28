@@ -1,11 +1,14 @@
 @import "tailwindcss";
 
+/* Wide but low windows (small laptops): the showroom drops its extras so the text fits above the tabs. */
+@custom-variant short (@media (width >= 64rem) and (height < 48rem));
+
 /*
- * Three worlds, one name. Each main project keeps its own colours, and the page changes
- * with it: night for Coded for Beauty, paper for Favesday, warm plaster for Vikailmoitus.
- * In the booking demo the state colours mean:
- *   mint  = confirmed
- *   amber = in flight
+ * A night showroom: a near-black stage, bone-white type, and light that
+ * changes colour with whatever is on display. The three state colours mean
+ * the same thing everywhere on the site:
+ *   mint  = confirmed / live / strong
+ *   amber = in flight / in development / still learning
  *   red   = refused
  */
 @theme {
@@ -20,18 +23,6 @@
   --color-mint: #46e39b;
   --color-amber: #ffbe55;
   --color-red: #ff5a4a;
-  --color-ink: #101216;
-  --color-mist: #e9ebef;
-  --color-night: #0a1230;
-  --color-deep: #060a1c;
-  --color-plum: #170c10;
-  --color-wine: #4a1428;
-  --color-petal: #f7e4e8;
-  --color-plaster: #eda63c;
-  --color-dusk: #1b2750;
-  /* Finnish road signs are yellow. */
-  --color-sign: #ffcc2e;
-  --color-rail: #1f49d6;
 
   --font-display: var(--font-unbounded), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
@@ -44,37 +35,28 @@
 
 @layer base {
   html {
-    background: var(--color-mist);
+    background: var(--color-void);
+    color-scheme: dark;
   }
 
   body {
-    background: var(--color-mist);
-    color: var(--color-ink);
+    background: var(--color-void);
+    color: var(--color-bone);
     font-family: var(--font-sans);
-    font-size: 18px;
-    line-height: 1.5;
+    font-size: 17px;
+    line-height: 1.55;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
     overflow-x: clip;
   }
 
-  h1,
-  h2,
-  h3 {
-    text-wrap: balance;
-  }
-
-  p {
-    text-wrap: pretty;
-  }
-
   ::selection {
-    background: var(--color-ink);
-    color: white;
+    background: var(--color-bone);
+    color: var(--color-void);
   }
 
   :focus-visible {
-    outline: 3px solid currentColor;
+    outline: 2px solid var(--color-mint);
     outline-offset: 3px;
     border-radius: 6px;
   }
@@ -90,6 +72,12 @@
     padding-inline: clamp(1rem, 4vw, 3.5rem);
   }
 
+  /* The masks that text rises out of are a little taller than the line, so a "y" keeps its tail. */
+  .reveal-line-mask {
+    padding-bottom: 0.22em;
+    margin-bottom: -0.22em;
+  }
+
   .display {
     font-family: var(--font-display);
     font-weight: 700;
@@ -97,9 +85,20 @@
     line-height: 0.92;
   }
 
+  /* ---------- Film grain over everything ---------- */
+  .grain {
+    position: fixed;
+    inset: -50%;
+    z-index: 90;
+    pointer-events: none;
+    opacity: 0.07;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    animation: grain 900ms steps(6) infinite;
+  }
+
   /* ---------- Custom cursor ---------- */
   html.has-cursor,
-  html.has-cursor *:not(input, select) {
+  html.has-cursor * {
     cursor: none !important;
   }
   .cursor-dot,
@@ -107,12 +106,11 @@
     position: fixed;
     top: 0;
     left: 0;
-    z-index: 100;
+    /* Above everything, the intro screen included: the native cursor is hidden while this is on. */
+    z-index: 400;
     pointer-events: none;
     border-radius: 999px;
     opacity: 0;
-    /* Inverts whatever is under it, so it stays visible in every world. */
-    mix-blend-mode: difference;
     transition: opacity 200ms ease;
   }
   html.cursor-visible .cursor-dot,
@@ -120,367 +118,149 @@
     opacity: 1;
   }
   .cursor-dot {
-    width: 8px;
-    height: 8px;
-    margin: -4px 0 0 -4px;
-    background: white;
+    width: 6px;
+    height: 6px;
+    margin: -3px 0 0 -3px;
+    background: var(--color-bone);
+    mix-blend-mode: difference;
   }
   .cursor-ring {
-    width: 36px;
-    height: 36px;
-    margin: -18px 0 0 -18px;
-    border: 1.5px solid white;
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    margin: -17px 0 0 -17px;
+    border: 1px solid rgb(239 237 232 / 0.45);
     transition:
       width 300ms var(--ease-out-expo),
       height 300ms var(--ease-out-expo),
       margin 300ms var(--ease-out-expo),
+      background-color 300ms ease,
+      border-color 300ms ease,
       opacity 200ms ease;
   }
   .cursor-ring[data-state="link"] {
-    width: 60px;
-    height: 60px;
-    margin: -30px 0 0 -30px;
+    width: 64px;
+    height: 64px;
+    margin: -32px 0 0 -32px;
+    border-color: rgb(239 237 232 / 0.8);
   }
-
-  /* ---------- Opening: one name across three worlds ---------- */
-  .stage {
-    /* Where the first and second cuts fall, as a share of the width. Registered below, so they animate. */
-    --a: 33.334%;
-    --b: 66.667%;
-    /* 0 to 1 as the page scrolls: the night takes over the screen. */
-    --take: 0;
-    --cut-a: calc(var(--a) + (100% - var(--a)) * var(--take));
-    --cut-b: calc(var(--b) + (100% - var(--b)) * min(1, var(--take) * 1.5));
-    display: grid;
-    min-height: 100svh;
-    grid-template-rows: 1fr auto auto;
+  .cursor-ring[data-state="label"] {
+    width: 96px;
+    height: 96px;
+    margin: -48px 0 0 -48px;
+    background: var(--color-bone);
+    border-color: transparent;
   }
-  .stage-layer {
-    position: relative;
-    overflow: hidden;
-  }
-  .stage-name {
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: 11.3vw;
-    line-height: 1;
-    letter-spacing: -0.05em;
-    white-space: nowrap;
-  }
-  .stage-copy {
-    display: none;
-  }
-  @media (width >= 64rem) {
-    .stage {
-      position: relative;
-      display: block;
-      height: 100svh;
-      min-height: 620px;
-      transition:
-        --a 800ms var(--ease-out-expo),
-        --b 800ms var(--ease-out-expo);
-    }
-    .stage-layer {
-      position: absolute;
-      inset: 0;
-    }
-    .stage-layer:nth-child(1) {
-      clip-path: inset(0 calc(100% - var(--cut-a)) 0 0);
-    }
-    .stage-layer:nth-child(2) {
-      clip-path: inset(0 calc(100% - var(--cut-b)) 0 var(--cut-a));
-    }
-    .stage-layer:nth-child(3) {
-      clip-path: inset(0 0 0 var(--cut-b));
-    }
-    /* Every layer carries the whole name in the same place, so the cuts pass through the letters. */
-    .stage-name {
-      position: absolute;
-      top: 11svh;
-      left: 0;
-      width: 100%;
-      font-size: min(10.9vw, 23svh);
-      text-align: center;
-    }
-    .stage-copy {
-      display: block;
-    }
-    @media (hover: hover) and (pointer: fine) {
-      .stage:has(.stage-layer:nth-child(1):hover) {
-        --a: 42%;
-        --b: 71%;
-      }
-      .stage:has(.stage-layer:nth-child(2):hover) {
-        --a: 29%;
-        --b: 71%;
-      }
-      .stage:has(.stage-layer:nth-child(3):hover) {
-        --a: 29%;
-        --b: 58%;
-      }
-    }
-  }
-  @media (width >= 64rem) and (prefers-reduced-motion: no-preference) {
-    .stage {
-      animation: open-stage 1300ms var(--ease-in-out-strong) 150ms backwards;
-    }
-    .stage-track {
-      height: 185svh;
-    }
-    .stage-track > .stage {
-      position: sticky;
-      top: 0;
-    }
-  }
-
-  /* ---------- Worlds ---------- */
-  .world {
-    position: relative;
-    padding-block: clamp(5rem, 13vh, 9rem);
-  }
-  @media (width >= 64rem) {
-    .world {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      min-height: 100svh;
-    }
-    .world > * {
-      width: 100%;
-    }
-    .stage-fade {
-      opacity: calc(1 - var(--take) * 1.6);
-    }
-  }
-  .world-title {
-    font-size: clamp(2.9rem, 7.6vw, 8rem);
-    font-weight: 600;
-    line-height: 0.95;
-    letter-spacing: -0.055em;
-  }
-  /* A window in the wall: lit while someone waits for an answer. */
-  .flat-window {
-    border: 9px solid #fbf0da;
-    border-bottom: 0;
-    background: #26315a;
-    box-shadow: 0 13px 0 -1px #f4f7fb;
-  }
-  .flat-window > button {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 1.5rem;
-    width: 100%;
-    height: 100%;
-    min-height: 8.5rem;
-    padding: 1.1rem 1.25rem 1.2rem;
-    background: #ffe5a6;
-    color: var(--color-dusk);
-    text-align: left;
+  .cursor-label {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--color-void);
+    opacity: 0;
+    transform: scale(0.6);
     transition:
-      background-color 320ms ease,
-      color 320ms ease;
+      opacity 200ms ease,
+      transform 300ms var(--ease-out-expo);
   }
-  @media (width >= 40rem) {
-    .flat-window > button {
-      min-height: 12.5rem;
-    }
+  .cursor-ring[data-state="label"] .cursor-label {
+    opacity: 1;
+    transform: none;
   }
-  .flat-window > button:disabled {
-    cursor: default;
-  }
-  .flat-window[data-picked="true"] > button {
-    background: #ff8a5c;
-  }
-  .flat-window[data-verdict="now"] > button {
-    background: #b81d33;
-    color: white;
-  }
-  .flat-window[data-verdict="later"] > button {
-    background: #26315a;
-    color: white;
-  }
-  @media (hover: hover) {
-    .flat-window[data-picked="false"] > button:hover:not(:disabled) {
-      background: #fff0c9;
-    }
-  }
-  .verdict {
-    animation: verdict 380ms var(--ease-out-expo);
-  }
-
-  /* ---------- Story: two lines that become one ---------- */
-  .story-view {
-    padding-block: clamp(5rem, 13vh, 9rem);
-  }
-  .story-lines,
-  .story-marker {
-    display: none;
-  }
-  .story-stops {
-    margin-top: 2.5rem;
-    padding-inline: clamp(1rem, 4vw, 3.5rem);
-  }
-  .story-stops > li {
-    position: relative;
-    max-width: 38rem;
-    padding: 0 0 2.5rem 4.2rem;
-  }
-  .story-stops > li::before,
-  .story-stops > li:not([data-line="jobs"])::after {
-    content: "";
-    position: absolute;
-    top: 0.6rem;
-    bottom: -0.6rem;
-    left: 0.6rem;
-    width: 10px;
-    background: var(--color-rail);
-  }
-  .story-stops > li:not([data-line="jobs"])::after {
-    left: calc(0.6rem + 18px);
-    background: var(--color-ink);
-  }
-  .story-stops > li[data-line="both"]::after {
-    left: calc(0.6rem + 10px);
-  }
-  .story-stops > li[data-side="end"]::before,
-  .story-stops > li[data-side="end"]::after {
-    bottom: auto;
-    height: 2.2rem;
-    border-radius: 0 0 5px 5px;
-  }
-  @media (width >= 64rem) and (prefers-reduced-motion: no-preference) {
-    .story {
-      height: 420svh;
-    }
-    .story-view {
-      position: sticky;
-      top: 0;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: clamp(0rem, 3svh, 3rem);
-      height: 100svh;
-      min-height: 640px;
-      padding-block: 4.5rem 0;
-      overflow: hidden;
-    }
-    .story-map {
-      position: relative;
-      flex: none;
-      width: var(--map-width);
-      height: 620px;
-      will-change: transform;
-    }
-    @media (height < 820px) {
-      .story-view {
-        justify-content: flex-start;
-        gap: 0;
-        padding-top: 5.25rem;
-      }
-      .story-map {
-        margin-top: -3.5rem;
-      }
-    }
-    .story-lines {
-      display: block;
-    }
-    .story-marker {
-      display: block;
-      position: absolute;
-      top: -34px;
-      left: -41px;
-    }
-    .story-stops {
-      margin: 0;
-      padding: 0;
-    }
-    .story-stops > li {
-      position: absolute;
-      left: calc(var(--x) - 19px);
-      width: 20rem;
-      padding: 0;
-    }
-    .story-stops > li::before,
-    .story-stops > li::after {
-      content: none !important;
-    }
-    .story-stops > li[data-side="up"] {
-      bottom: calc(620px - var(--y) + 52px);
-    }
-    .story-stops > li[data-side="down"] {
-      top: calc(var(--y) + 54px);
-    }
-    .story-stops > li[data-side="end"] {
-      top: calc(var(--y) + 62px);
-      width: max-content;
-      max-width: none;
-    }
-  }
-
-  /* ---------- Case studies ---------- */
-  .case-title {
-    font-size: clamp(2.1rem, 4.2vw, 4.2rem);
-    font-weight: 600;
-    line-height: 1.02;
-    letter-spacing: -0.05em;
-  }
-  .case-text {
-    max-width: 40rem;
-    font-size: clamp(18px, 1.4vw, 21px);
-    line-height: 1.5;
-  }
-
-  .choice {
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
-    min-height: 44px;
-    text-align: left;
-    transition:
-      transform 160ms var(--ease-out-strong),
-      background-color 200ms ease,
-      color 200ms ease,
-      border-color 200ms ease;
-  }
-  .choice:active {
-    transform: scale(0.98);
-  }
-  .text-link {
-    font-weight: 600;
-    text-decoration: underline;
-    text-decoration-thickness: 2px;
-    text-underline-offset: 0.2em;
-    transition: text-decoration-color 200ms ease;
-  }
-  .text-link:hover {
-    text-decoration-color: transparent;
+  /* The dot inverts what's under it, so it would scramble the label's middle letters. */
+  html[data-cursor-state="label"] .cursor-dot {
+    opacity: 0;
   }
 
   /* ---------- Buttons and links ---------- */
   .pill {
+    position: relative;
     display: inline-flex;
     align-items: center;
-    justify-content: center;
-    min-height: 56px;
-    padding: 0 1.75rem;
+    gap: 0.6rem;
+    height: 52px;
+    padding: 0 1.4rem;
     border-radius: 999px;
-    border: 2px solid currentColor;
-    font-size: 18px;
-    font-weight: 600;
+    font-size: 15px;
+    font-weight: 500;
     white-space: nowrap;
-    transition:
-      transform 160ms var(--ease-out-strong),
-      background-color 200ms ease,
-      color 200ms ease;
+    overflow: hidden;
+    isolation: isolate;
+    transition: transform 160ms var(--ease-out-strong);
   }
   .pill:active {
     transform: scale(0.97);
   }
   .pill-solid {
-    background: var(--color-ink);
-    border-color: var(--color-ink);
-    color: white;
+    background: var(--color-bone);
+    color: var(--color-void);
+  }
+  .pill-ghost {
+    border: 1px solid rgb(239 237 232 / 0.22);
+    color: var(--color-bone);
+  }
+  /* A fill that rises from below on hover. */
+  .pill::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: var(--pill-fill, var(--color-mint));
+    transform: translateY(101%);
+    transition: transform 500ms var(--ease-out-expo);
+  }
+  .pill-ghost {
+    --pill-fill: var(--color-bone);
+    transition:
+      transform 160ms var(--ease-out-strong),
+      color 300ms ease;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .pill:hover::before {
+      transform: translateY(0);
+    }
+    .pill-ghost:hover {
+      color: var(--color-void);
+    }
+  }
+
+  /* Text that rolls up to a copy of itself on hover. */
+  .roll {
+    position: relative;
+    display: inline-flex;
+    overflow: hidden;
+    line-height: 1.2;
+  }
+  .roll > span {
+    display: block;
+    transition: transform 520ms var(--ease-out-expo);
+  }
+  .roll > span + span {
+    position: absolute;
+    inset: 0;
+    transform: translateY(100%);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .roll-host:hover .roll > span:first-child {
+      transform: translateY(-100%);
+    }
+    .roll-host:hover .roll > span + span {
+      transform: none;
+    }
+  }
+
+  /* A link inside or beside text: always underlined, so it always reads as a link. */
+  .link {
+    text-decoration: underline;
+    text-decoration-color: rgb(239 237 232 / 0.4);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.3em;
+    transition: text-decoration-color 200ms ease;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .link:hover {
+      text-decoration-color: currentColor;
+    }
   }
 
   .underline-grow {
@@ -494,6 +274,96 @@
     .underline-grow:hover {
       background-size: 100% 1px;
     }
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    height: 30px;
+    padding: 0 0.8rem;
+    border-radius: 999px;
+    border: 1px solid rgb(239 237 232 / 0.18);
+    font-size: 13.5px;
+    color: rgb(239 237 232 / 0.85);
+    white-space: nowrap;
+  }
+
+  .status-dot {
+    position: relative;
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: currentColor;
+  }
+  .status-dot::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: currentColor;
+    animation: ping 2.2s var(--ease-out-strong) infinite;
+  }
+
+  /* ---------- Marquee ---------- */
+  .marquee {
+    display: flex;
+    width: max-content;
+    animation: marquee var(--marquee-duration, 40s) linear infinite;
+  }
+  .marquee[data-reverse] {
+    animation-direction: reverse;
+  }
+
+  /* ---------- Device frames ---------- */
+  .browser {
+    position: relative;
+    border-radius: 14px;
+    background: #1a1a1e;
+    box-shadow:
+      0 0 0 1px rgb(255 255 255 / 0.08) inset,
+      0 50px 100px -30px rgb(0 0 0 / 0.8),
+      0 30px 60px -40px var(--accent, transparent);
+    overflow: hidden;
+  }
+  /* Sized from its own width, so it's the same phone at 90 pixels and at 200. */
+  .phone {
+    container-type: inline-size;
+    position: relative;
+  }
+  .phone-body {
+    border-radius: 15cqw;
+    padding: 3cqw;
+    background: linear-gradient(145deg, #34343b, #0c0c0e);
+    box-shadow:
+      0 0 0 1px rgb(255 255 255 / 0.12) inset,
+      0 40px 80px -20px rgb(0 0 0 / 0.85);
+  }
+  .phone-screen {
+    position: relative;
+    border-radius: 12.2cqw;
+    overflow: hidden;
+    background: #000;
+    aspect-ratio: 400 / 866;
+  }
+
+  /* ---------- Accordion ---------- */
+  .accordion-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 520ms var(--ease-out-expo);
+  }
+  .accordion-panel[data-open="true"] {
+    grid-template-rows: 1fr;
+  }
+  .accordion-panel > div {
+    min-height: 0;
+    overflow: hidden;
+  }
+  .accordion-icon {
+    transition: transform 420ms var(--ease-out-expo);
+  }
+  [aria-expanded="true"] .accordion-icon {
+    transform: rotate(135deg);
   }
 
   /* ---------- Schedule board ---------- */
@@ -727,33 +597,33 @@
     filter: blur(2px);
   }
 
-}
-
-@property --a {
-  syntax: "<percentage>";
-  inherits: true;
-  initial-value: 33.334%;
-}
-
-@property --b {
-  syntax: "<percentage>";
-  inherits: true;
-  initial-value: 66.667%;
-}
-
-/* The night opens first, then the cuts sweep back through the name and let the other two in. */
-@keyframes open-stage {
-  from {
-    --a: 100%;
-    --b: 100%;
+  /* Hidden until GSAP reveals it; visible without JS or with reduced motion. */
+  .js-motion [data-fade] {
+    opacity: 0;
   }
 }
 
-@keyframes verdict {
-  from {
-    opacity: 0.3;
-    transform: translateY(14px);
-  }
+@keyframes grain {
+  0% { transform: translate(0, 0); }
+  20% { transform: translate(-6%, 4%); }
+  40% { transform: translate(5%, -6%); }
+  60% { transform: translate(-3%, 7%); }
+  80% { transform: translate(6%, 3%); }
+  100% { transform: translate(-4%, -5%); }
+}
+
+@keyframes ping {
+  0% { transform: scale(1); opacity: 0.7; }
+  80%, 100% { transform: scale(2.8); opacity: 0; }
+}
+
+@keyframes eq {
+  0% { transform: scaleY(0.25); }
+  100% { transform: scaleY(1); }
+}
+
+@keyframes marquee {
+  to { transform: translateX(-50%); }
 }
 
 @keyframes block-in {
@@ -796,8 +666,11 @@
 
 /* Reduced motion keeps colour and opacity changes that explain state, and drops movement. */
 @media (prefers-reduced-motion: reduce) {
-  .verdict {
-    animation: none;
+  .grain,
+  .marquee,
+  .status-dot::after,
+  [data-sound-toggle] span span {
+    animation: none !important;
   }
   .booking[data-intro],
   .booking[data-status="hold"],
@@ -807,6 +680,7 @@
   .booking[data-status="refused"] {
     animation: refuse-fade 1900ms ease forwards;
   }
+  .accordion-panel,
   .code-panel {
     transition-property: opacity;
     transform: none;
@@ -814,16 +688,26 @@
   }
 }
 
-/* A case study's picture grows from its card on the front page. */
-::view-transition-group(.morph) {
-  animation-duration: 550ms;
-  animation-timing-function: cubic-bezier(0.77, 0, 0.175, 1);
+/* Hollow type. The stroke is painted under the fill, which hides the overlaps inside each letter. */
+@layer components {
+  .hollow {
+    color: var(--color-void);
+    -webkit-text-stroke: 3px rgb(239 237 232 / 0.62);
+    paint-order: stroke fill;
+    letter-spacing: -0.02em;
+  }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  ::view-transition-group(*),
-  ::view-transition-old(*),
-  ::view-transition-new(*) {
-    animation: none !important;
+/* Lab cards: the coloured stage behind a framed app recording. */
+@layer components {
+  .lab-stage {
+    background:
+      radial-gradient(60% 55% at 50% 50%, color-mix(in oklab, var(--glow) 38%, transparent), transparent 75%),
+      radial-gradient(70% 80% at 100% 0%, color-mix(in oklab, var(--glow) 45%, transparent), transparent 70%),
+      radial-gradient(60% 70% at 0% 100%, color-mix(in oklab, var(--glow) 28%, transparent), transparent 72%),
+      #141116;
+  }
+  .lab-stage .browser {
+    --accent: color-mix(in oklab, var(--glow) 60%, transparent);
   }
 }
